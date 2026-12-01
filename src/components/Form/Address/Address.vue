@@ -308,7 +308,7 @@
                 if(typeof props.endpoint === 'function') {
                     results = await props.endpoint(queryString, false);
                 } else {
-                    results = await getUrl(props.endpoint);
+                    results = await getUrl(props.endpoint + queryString);
                 }
             } else {
                 results = await geocodingSearch(queryString, false);
