@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosRequestConfig } from 'axios';
 
 import { NominatimObject } from '@/types/Geocoding';
 
@@ -8,21 +8,21 @@ export const http = axios.create({
     },
 });
 
+export async function get(url: string, config?: AxiosRequestConfig<any, any> | undefined) {
+    return http.get(url, config)
+        .then(response => response.data)
+        .catch(e => e);
+}
+
 export async function getIconClassInfo(iconClass: string) {
-    return http.get(`https://iconclass.org/${iconClass}.json`, {})
-    .then(response => response.data)
-    .catch(e => e);
+    return get(`https://iconclass.org/${iconClass}.json`, {});
 }
 
 export async function getRismInfo(rismId: string) {
-    return http.get(`https://rism.online/sources/${rismId}`, {})
-    .then(response => response.data)
-    .catch(e => e);
+    return get(`https://rism.online/sources/${rismId}`, {});
 }
 
 export async function geocodingSearch(query: string, structured: boolean = true): Promise<NominatimObject[]> {
     const params = structured ? query : `q=${query}`;
-    return http.get(`http://localhost:8080/search?${params}&addressdetails=1`)
-        .then(response => response.data)
-        .catch(e => e);
+    return get(`http://localhost:8080/search?${params}&addressdetails=1`);
 }

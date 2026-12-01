@@ -16,4 +16,5 @@ export type AddressValue = {
 
 export interface AddressProps extends baseAttributeProps {
     defaultValue: AddressValue,
+    endpoint?: string | Function,
 }

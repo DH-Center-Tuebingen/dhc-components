@@ -209,7 +209,10 @@
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faSearch } from '@fortawesome/free-solid-svg-icons';
 
-    import { geocodingSearch } from '@/utils/fetch';
+    import {
+            geocodingSearch,
+            get as getUrl,
+    } from '@/utils/fetch';
     import { debounce } from '@/utils/timing';
 
     import { NominatimObject } from '@/types/Geocoding';
@@ -232,6 +235,7 @@
         disabled: false,
         required: false,
         defaultValue: () => ({}),
+        endpoint: undefined,
     });
 
     const geocodingResults = ref<ListItem[]>([]);
@@ -298,7 +302,17 @@
         if(from === 'search') {
             const elem = (event as InputEvent)?.target as HTMLInputElement;
             if(!elem) return;
-            const results: NominatimObject[] = await geocodingSearch(encodeURIComponent(elem.value), false);
+            let results: NominatimObject[] = [];
+            const queryString = encodeURIComponent(elem.value);
+            if(props.endpoint) {
+                if(typeof props.endpoint === 'function') {
+                    results = await props.endpoint(queryString, false);
+                } else {
+                    results = await getUrl(props.endpoint);
+                }
+            } else {
+                results = await geocodingSearch(queryString, false);
+            }
             geocodingResults.value = results.slice(0, 10).map(result => {
                 return {
                     name: result.name,
