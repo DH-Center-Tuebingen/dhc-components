@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
++ Added `endpoint` prop to address component
+
 ## 0.1.4
 
 + Added icon picker
