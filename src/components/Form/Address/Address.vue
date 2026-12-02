@@ -266,6 +266,10 @@
     const stateRef = ref<typeof String | null>(null);
     const coordinateRef = ref<Array<number|string>>([]);
 
+    if(props.defaultValue.coordinates) {
+        coordinateRef.value = props.defaultValue.coordinates;
+    }
+
     const formatCoordinates = (coordinates: Array<number|string>) => {
         return coordinates.map(coordinate => `${coordinate}°`).join(', ');
     };
@@ -367,7 +371,7 @@
                             if(result.lat && result.lon) {
                                 coordinateRef.value = [
                                     result.lat,
-                                    result.lon
+                                    result.lon,
                                 ];
                                 data.value.coordinates = coordinateRef.value;
                             } else {
