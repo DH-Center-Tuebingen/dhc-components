@@ -381,9 +381,11 @@
             data.value[from] = changeEvent.value;
 
             // TODO set correct dirty/valid state
+            isValid.value = changeEvent.valid;
+            isDirty.value = changeEvent.dirty;
             emit('change', {
-                valid: changeEvent.valid,
-                dirty: changeEvent.dirty,
+                valid: isValid.value,
+                dirty: isDirty.value,
                 value: data.value,
             });
         }
@@ -397,6 +399,8 @@
         data,
         undirty,
         reset,
+        isValid,
+        isDirty,
     });
 </script>
 
