@@ -381,8 +381,10 @@
             data.value[from] = changeEvent.value;
 
             // TODO set correct dirty/valid state
-            isValid.value = changeEvent.valid;
-            isDirty.value = changeEvent.dirty;
+            isValid.value = true;
+            isDirty.value = true;
+            // isValid.value = changeEvent.valid;
+            // isDirty.value = changeEvent.dirty;
             emit('change', {
                 valid: isValid.value,
                 dirty: isDirty.value,
