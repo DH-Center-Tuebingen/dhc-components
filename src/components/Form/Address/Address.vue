@@ -146,7 +146,7 @@
             </div>
         </div>
         <div class="d-flex flex-row justify-content-end small text-secondary mt-1">
-            {{ formatCoordinates(coordiateRef) }}
+            {{ formatCoordinates(coordinateRef) }}
         </div>
         <List
             v-if="geocodingResults.length > 0"
@@ -264,7 +264,7 @@
     const neighbourRef = ref<typeof String | null>(null);
     const countyRef = ref<typeof String | null>(null);
     const stateRef = ref<typeof String | null>(null);
-    const coordiateRef = ref<Array<number|string>>([]);
+    const coordinateRef = ref<Array<number|string>>([]);
 
     const formatCoordinates = (coordinates: Array<number|string>) => {
         return coordinates.map(coordinate => `${coordinate}°`).join(', ');
@@ -281,7 +281,7 @@
         neighbourRef.value?.undirty(value.neighbourhood);
         countyRef.value?.reset(value.county);
         stateRef.value?.reset(value.state);
-        coordiateRef.value = value.coordinates || [];
+        coordinateRef.value = value.coordinates || [];
     };
 
     const undirty = (value: AddressValue) => {
@@ -295,7 +295,7 @@
         neighbourRef.value?.undirty(value.neighbourhood);
         countyRef.value?.undirty(value.county);
         stateRef.value?.undirty(value.state);
-        coordiateRef.value = value.coordinates || [];
+        coordinateRef.value = value.coordinates || [];
     };
 
     const handleChange = debounce(async (from: AddressValueKeys | 'search', event: ChangeEvent|InputEvent) => {
@@ -365,12 +365,13 @@
                                 countyRef.value?.externalChange(result.address.county);
                             }
                             if(result.lat && result.lon) {
-                                coordiateRef.value = [
+                                coordinateRef.value = [
                                     result.lat,
                                     result.lon
                                 ];
+                                data.value.coordinates = coordinateRef.value;
                             } else {
-                                coordiateRef.value = [];
+                                coordinateRef.value = [];
                             }
                         }
                     }
@@ -383,8 +384,6 @@
             // TODO set correct dirty/valid state
             isValid.value = true;
             isDirty.value = true;
-            // isValid.value = changeEvent.valid;
-            // isDirty.value = changeEvent.dirty;
             emit('change', {
                 valid: isValid.value,
                 dirty: isDirty.value,
