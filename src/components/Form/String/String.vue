@@ -73,21 +73,29 @@
         reset(value);
     };
 
-    const externalChange = (value: string) => {
+    const updateValue = (value: string) => {
         handleChange(value);
-        // TODO emit
-        console.log("externalChange", value);
-    }
-
-    const handleInput = (event: Event) => {
-        const target = event.currentTarget as HTMLInputElement;
-        handleChange(target.value);
-        console.log("[String] changed value to", meta.valid, meta.dirty, validatedValue.value);
         emit('change', {
             valid: meta.valid,
             dirty: meta.dirty,
             value: validatedValue.value,
         });
+    };
+
+    const externalChange = (value: string) => {
+        updateValue(value);
+    };
+
+    const handleInput = (event: Event) => {
+        const target = event.currentTarget as HTMLInputElement;
+        updateValue(target.value);
+        // handleChange(target.value);
+        // console.log("[String] changed value to", meta.valid, meta.dirty, validatedValue.value);
+        // emit('change', {
+        //     valid: meta.valid,
+        //     dirty: meta.dirty,
+        //     value: validatedValue.value,
+        // });
     };
 
     let rules = string();
