@@ -1,9 +1,9 @@
 <template>
-    <div class="rounded-3 p-3 border bg-white position-relative">
-        <div>
-            <label for="street">
-                {{ t('search') }}
-            </label>
+    <div class="rounded-3 p-3 border bg-white">
+        <div
+            v-if="!props.disabled"
+            class="position-relative"
+        >
             <div class="input-group">
                 <input
                     ref="searchRef"
@@ -11,6 +11,7 @@
                     id="search"
                     class="form-control"
                     type="text"
+                    :placeholder="t('type_to_search')"
                     :disabled="props.disabled"
                     @input="handleChange('search', $event)"
                 />
@@ -18,8 +19,65 @@
                     <FontAwesomeIcon :icon="faSearch" />
                 </span>
             </div>
+            <List
+                v-if="geocodingResults.length > 0"
+                class="position-absolute top-100 mt-1"
+                :items="geocodingResults"
+                @executed="geocodingResults = []"
+            >
+                <template #item="{item}">
+                    <div>
+                        <div
+                            v-if="item.customData.building && item.customData.building != item.customData.house_number"
+                            class="fw-medium"
+                        >
+                            {{ item.customData.building }}
+                        </div>
+                        <div
+                            :class="{'small': item.customData.building && item.customData.building != item.customData.house_number}"
+                            class="d-flex gap-1"
+                        >
+                            <span v-if="item.customData.road">
+                                {{ item.customData.road }} {{ item.customData.house_number }}
+                            </span>
+                            <span
+                                v-if="item.customData.suburb || item.customData.quarter"
+                                class="d-flex flex-row"
+                            >
+                                <span>(</span>
+                                <span>
+                                    {{ item.customData.suburb || item.customData.quarter }}
+                                </span>
+                                <span v-if="item.customData.neighbourhood">
+                                    /{{ item.customData.neighbourhood }}
+                                </span>
+                                <span>)</span>
+                            </span>
+                            <span
+                                v-if="item.customData.road && item.customData.postcode"
+                                class="text-secondary"
+                            >
+                                &bull;
+                            </span>
+                            <span>
+                                {{ item.customData.postcode }} {{ item.customData.city || item.customData.town || item.customData.village || item.customData.political }}
+                            </span>
+                        </div>
+                        <div class="text-secondary small">
+                            {{ item.customData.state }}, {{ item.customData.country }}
+                        </div>
+                        <div
+                            v-if="describeWithBadge(item.customData.metadata)"
+                            class="small position-absolute top-0 end-0 m-1 text-primary"
+                            :title="t('info.coarse_address_result')"
+                        >
+                            <FontAwesomeIcon :icon="faCircleExclamation" />
+                        </div>
+                    </div>
+                </template>
+            </List>
         </div>
-        <div class="d-flex flex-row gap-2">
+        <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="flex-grow-1">
                 <label for="street">
                     {{ t('street') }}
@@ -27,6 +85,7 @@
                 <String
                     ref="streetRef"
                     name="street"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.street || ''"
                     @change="handleChange('street', $event)"
@@ -40,6 +99,7 @@
                 <String
                     ref="housenumberRef"
                     name="housenumber"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.housenumber || ''"
                     @change="handleChange('housenumber', $event)"
@@ -47,7 +107,7 @@
                 />
             </div>
         </div>
-        <div class="d-flex flex-row gap-2">
+        <div class="d-flex flex-column flex-sm-row gap-2">
             <div>
                 <label for="postalcode">
                     {{ t('postalcode') }}
@@ -55,6 +115,7 @@
                 <String
                     ref="postalRef"
                     name="postalcode"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.postalcode || ''"
                     :pattern="'\\d{5}'"
@@ -69,6 +130,7 @@
                 <String
                     ref="cityRef"
                     name="city"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.city || ''"
                     @change="handleChange('city', $event)"
@@ -76,7 +138,7 @@
                 />
             </div>
         </div>
-        <div class="d-flex flex-row gap-2">
+        <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="col">
                 <label for="suburb">
                     {{ t('suburb') }}
@@ -84,6 +146,7 @@
                 <String
                     ref="suburbRef"
                     name="suburb"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.suburb || ''"
                     @change="handleChange('suburb', $event)"
@@ -97,6 +160,7 @@
                 <String
                     ref="neighbourRef"
                     name="neighbourhood"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.neighbourhood || ''"
                     @change="handleChange('neighbourhood', $event)"
@@ -104,7 +168,7 @@
                 />
             </div>
         </div>
-        <div class="d-flex flex-row gap-2">
+        <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="flex-fill">
                 <label for="country">
                     {{ t('country') }}
@@ -112,6 +176,7 @@
                 <String
                     ref="countryRef"
                     name="country"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.country || ''"
                     @change="handleChange('country', $event)"
@@ -125,6 +190,7 @@
                 <String
                     ref="stateRef"
                     name="state"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.state || ''"
                     @change="handleChange('state', $event)"
@@ -138,6 +204,7 @@
                 <String
                     ref="countyRef"
                     name="county"
+                    :autocomplete="autocompleteState"
                     :disabled="props.disabled"
                     :default-value="props.defaultValue.county || ''"
                     @change="handleChange('county', $event)"
@@ -148,66 +215,22 @@
         <div class="d-flex flex-row justify-content-end small text-secondary mt-1">
             {{ formatCoordinates(coordinateRef) }}
         </div>
-        <List
-            v-if="geocodingResults.length > 0"
-            class="position-absolute top-100 mt-1"
-            :items="geocodingResults"
-            @executed="geocodingResults = []"
-        >
-            <template #item="{item}">
-                <div>
-                    <div
-                        v-if="item.customData.building && item.customData.building != item.customData.house_number"
-                        class="fw-medium"
-                    >
-                        {{ item.customData.building }}
-                    </div>
-                    <div
-                        :class="{'small': item.customData.building && item.customData.building != item.customData.house_number}"
-                        class="d-flex gap-1"
-                    >
-                        <span v-if="item.customData.road">
-                            {{ item.customData.road }} {{ item.customData.house_number }}
-                        </span>
-                        <span
-                            v-if="item.customData.suburb || item.customData.quarter"
-                            class="d-flex flex-row"
-                        >
-                            <span>(</span>
-                            <span>
-                                {{ item.customData.suburb || item.customData.quarter }}
-                            </span>
-                            <span v-if="item.customData.neighbourhood">
-                                /{{ item.customData.neighbourhood }}
-                            </span>
-                            <span>)</span>
-                        </span>
-                        <span
-                            v-if="item.customData.road && item.customData.postcode"
-                            class="text-secondary"
-                        >
-                            &bull;
-                        </span>
-                        <span>
-                            {{ item.customData.postcode }} {{ item.customData.city || item.customData.town || item.customData.village }}
-                        </span>
-                    </div>
-                    <div class="text-secondary small">
-                        {{ item.customData.state }}, {{ item.customData.country }}
-                    </div>
-                </div>
-            </template>
-        </List>
     </div>
 </template>
 
 <script setup lang="ts">
-    import { ref } from 'vue';
+    import {
+        computed,
+        ref,
+    } from 'vue';
 
     import { initI18n } from '@/i18n/i18n';
 
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-    import { faSearch } from '@fortawesome/free-solid-svg-icons';
+    import {
+        faSearch,
+        faCircleExclamation,
+    } from '@fortawesome/free-solid-svg-icons';
 
     import {
             geocodingSearch,
@@ -236,7 +259,10 @@
         required: false,
         defaultValue: () => ({}),
         endpoint: undefined,
+        enableAutocomplete: false,
     });
+
+    const autocompleteState = computed(() => props.enableAutocomplete ? 'on' : 'off');
 
     const geocodingResults = ref<ListItem[]>([]);
 
@@ -252,9 +278,10 @@
 
     const isValid = ref<boolean>(false);
     const isDirty = ref<boolean>(false);
-    const data = ref<AddressValue>(props.defaultValue);
+    const data = ref<AddressValue>(props.defaultValue || {});
 
     const validationErrors = ref<Partial<Record<AddressValueKeys, string[]>>>({});
+    const searchRef = ref<typeof String | null>(null);
     const streetRef = ref<typeof String | null>(null);
     const housenumberRef = ref<typeof String | null>(null);
     const postalRef = ref<typeof String | null>(null);
@@ -274,8 +301,25 @@
         return coordinates.map(coordinate => `${coordinate}°`).join(', ');
     };
 
+    const describeWithBadge = (value: NominatimObject) => {
+        switch(value.addresstype) {
+            case 'political':
+            case 'country':
+            case 'state':
+            case 'region':
+            case 'county':
+            case 'city':
+            case 'town':
+            case 'village':
+                return true;
+            default:
+                return false;
+        }
+    };
+
     const reset = (value: AddressValue) => {
         value = value || props.defaultValue;
+        if(searchRef.value) searchRef.value.value = '';
         streetRef.value?.reset(value.street);
         housenumberRef.value?.reset(value.housenumber);
         postalRef.value?.reset(value.postalcode);
@@ -290,6 +334,7 @@
 
     const undirty = (value: AddressValue) => {
         value = value || {};
+        if(searchRef.value) searchRef.value.value = '';
         streetRef.value?.undirty(value.street);
         housenumberRef.value?.undirty(value.housenumber);
         postalRef.value?.undirty(value.postalcode);
@@ -320,54 +365,63 @@
             geocodingResults.value = results.slice(0, 10).map(result => {
                 return {
                     name: result.name,
-                    customData: result.address,
+                    customData: {
+                        ...result.address,
+                        metadata: {
+                            addresstype: result.addresstype,
+                        },
+                    },
                     action: () => {
                         if(result.address) {
-                            if(result.address.road) {
-                                data.value.street = result.address.road;
-                                streetRef.value?.externalChange(result.address.road);
-                            }
-                            if(result.address.house_number) {
-                                data.value.housenumber = result.address.house_number.toString();
-                                housenumberRef.value?.externalChange(result.address.house_number);
-                            }
-                            if(result.address.postcode) {
-                                data.value.postalcode = result.address.postcode
-                                postalRef.value?.externalChange(result.address.postcode);
-                            }
+                            const street = result.address.road || '';
+                            data.value.street = street;
+                            streetRef.value?.externalChange(street);
+
+                            const houseNumber = (result.address.house_number || '').toString();
+                            data.value.housenumber = houseNumber;
+                            housenumberRef.value?.externalChange(houseNumber);
+
+                            const postcode = result.address.postcode || '';
+                            data.value.postalcode = postcode;
+                            postalRef.value?.externalChange(postcode);
+
+                            let city = '';
                             if(result.address.city) {
-                                data.value.city = result.address.city;
-                                cityRef.value?.externalChange(result.address.city);
+                                city = result.address.city;
                             } else if(result.address.town) {
-                                data.value.city = result.address.town;
-                                cityRef.value?.externalChange(result.address.town);
+                                city = result.address.town;
                             } else if(result.address.village) {
-                                data.value.city = result.address.village;
-                                cityRef.value?.externalChange(result.address.village);
+                                city = result.address.village;
                             }
+                            data.value.city = city;
+                            cityRef.value?.externalChange(city);
+
+                            let suburb = '';
                             if(result.address.suburb) {
-                                data.value.suburb = result.address.suburb;
-                                suburbRef.value?.externalChange(result.address.suburb);
+                                suburb = result.address.suburb;
                             } else if(result.address.quarter) {
-                                data.value.suburb = result.address.quarter;
-                                suburbRef.value?.externalChange(result.address.quarter);
+                                suburb = result.address.quarter;
+                            } else if(result.address.borough) {
+                                suburb = result.address.borough;
                             }
-                            if(result.address.neighbourhood) {
-                                data.value.neighbourhood = result.address.neighbourhood;
-                                neighbourRef.value?.externalChange(result.address.neighbourhood);
-                            }
-                            if(result.address.state) {
-                                data.value.state = result.address.state;
-                                stateRef.value?.externalChange(result.address.state);
-                            }
-                            if(result.address.country) {
-                                data.value.country = result.address.country;
-                                countryRef.value?.externalChange(result.address.country);
-                            }
-                            if(result.address.county) {
-                                data.value.county = result.address.county;
-                                countyRef.value?.externalChange(result.address.county);
-                            }
+                            data.value.suburb = suburb;
+                            suburbRef.value?.externalChange(suburb);
+
+                            const neighbourhood = result.address.neighbourhood || '';
+                            data.value.neighbourhood = neighbourhood;
+                            neighbourRef.value?.externalChange(neighbourhood);
+
+                            const state = result.address.state || '';
+                            data.value.state = state;
+                            stateRef.value?.externalChange(state);
+
+                            const country = result.address.country || '';
+                            data.value.country = country;
+                            countryRef.value?.externalChange(country);
+
+                            const county = result.address.county || '';
+                            data.value.county = county;
+                            countyRef.value?.externalChange(county);
                             if(result.lat && result.lon) {
                                 coordinateRef.value = [
                                     result.lat,
@@ -378,6 +432,7 @@
                                 coordinateRef.value = [];
                             }
                         }
+                        if(searchRef.value) searchRef.value.value = '';
                     }
                 }
             });

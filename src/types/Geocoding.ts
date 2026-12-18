@@ -28,6 +28,7 @@ export interface NominatimObject {
         'country_code': string;
         'suburb': string;
         'neighbourhood': string;
+        'borough': string;
     };
     'boundingbox': string[];
 }

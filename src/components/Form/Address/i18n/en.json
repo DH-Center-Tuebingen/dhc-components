@@ -7,5 +7,9 @@
     "city": "City",
     "country": "Country",
     "state": "State",
-    "county": "County"
+    "county": "County",
+    "type_to_search": "Type an address",
+    "info": {
+        "coarse_address_result": "This result refers to a broader area, such as an entire city, county, …. Information such as postal code may not be available."
+    }
 }

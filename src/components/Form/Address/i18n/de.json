@@ -7,5 +7,9 @@
     "city": "Stadt",
     "country": "Land",
     "state": "Bundesland",
-    "county": "Kreis"
+    "county": "Kreis",
+    "type_to_search": "Gib eine Adresse ein",
+    "info": {
+        "coarse_address_result": "Bei diesem Treffer handelt es sich um einen weiteren Bereich wie eine gesamte Stadt, Landkreis, …. Informationen wie PLZ sind ggf. nicht vorhanden."
+    }
 }

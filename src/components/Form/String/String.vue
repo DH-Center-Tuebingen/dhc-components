@@ -9,6 +9,7 @@
             :pattern="pattern"
             :disabled="disabled"
             :name="name"
+            :autocomplete="autocomplete"
             @input="handleInput"
         >
         <div class="invalid-feedback">
@@ -46,6 +47,7 @@
         required: false,
         defaultValue: '',
         pattern: undefined,
+        autocomplete: 'on',
     });
 
     const emit = defineEmits(['change']);
