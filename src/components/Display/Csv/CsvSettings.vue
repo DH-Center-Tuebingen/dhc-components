@@ -13,7 +13,7 @@
                     min="0"
                     step="1"
                     :style="paginatorInputStyle"
-                    :placeholder="t('nr_of_shown_rows')"
+                    :placeholder="t('display.csv.nr_of_shown_rows')"
                 >
                 <span class="input-group-text">
                     {{ t('pagination.skip') }}
@@ -27,7 +27,7 @@
                     min="0"
                     :max="total"
                     step="1"
-                    :placeholder="t('nr_of_skipped_rows')"
+                    :placeholder="t('display.csv.nr_of_skipped_rows')"
                 >
                 <span class="input-group-text">
                     {{ rangeInformationText }}
@@ -45,7 +45,7 @@
                     for="delimiter"
                     style="height: 42px;"
                 >
-                    {{ t('delimiter') }}
+                    {{ t('display.csv.delimiter') }}
                 </label>
                 <input
                     v-if="useCustomDelimiter"
@@ -53,7 +53,7 @@
                     v-model="delimiter"
                     type="text"
                     class="form-control"
-                    :placeholder="t('delimiter_with_info')"
+                    :placeholder="t('display.csv.delimiter_with_info')"
                     :style="delimiterInputStyle"
                 >
                 <Dropdown
@@ -88,7 +88,7 @@
                     class="form-check-label"
                     for="has-header"
                 >
-                    {{ t('has_header') }}
+                    {{ t('display.csv.has_header') }}
                 </label>
             </div>
             <div class="form-check form-switch">
@@ -102,7 +102,7 @@
                     class="form-check-label"
                     for="show-linenumbers"
                 >
-                    {{ t('show_linenumbers') }}
+                    {{ t('display.csv.show_linenumbers') }}
                 </label>
             </div>
 
@@ -128,10 +128,7 @@
     import { faEye, faEyeSlash, faKeyboard, faRectangleList } from '@fortawesome/free-solid-svg-icons';
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
-    import { initI18n } from '@/i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { globalI18n } from '@/i18n/i18n';
 
     const props = withDefaults(defineProps<{
         total: number,
@@ -149,13 +146,7 @@
     const skippedCount: ModelRef<number, PropertyKey> = defineModel('skippedCount', { default: 0 });
     // const maxRows: ModelRef<number, PropertyKey> = defineModel('maxRows', { default: 100 });
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages, true);
-    //@ts-ignore
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
     const delimiterOptions = ref([
         { value: ',', label: ',' },

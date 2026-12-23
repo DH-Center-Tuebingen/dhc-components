@@ -64,7 +64,7 @@
                                 :icon="faCircleUp"
                                 :fixed-width="true"
                             />
-                            {{ t("skipped_rows", { count: csvSettings.skippedCount }) }}
+                            {{ t('display.csv.skipped_rows', { count: csvSettings.skippedCount }) }}
                         </td>
                     </tr>
 
@@ -99,7 +99,7 @@
                                 :icon="faCircleDown"
                                 :fixed-width="true"
                             />
-                            {{ t("skipped_rows", { count: csvSettings.skippedCount }) }}
+                            {{ t('display.csv.skipped_rows', { count: csvSettings.skippedCount }) }}
                         </td>
                     </tr>
                 </tbody>
@@ -112,7 +112,7 @@
                         style=""
                     >
                         <FontAwesomeIcon :icon="faTriangleExclamation" />
-                        {{ t("eof") }}
+                        {{ t('display.csv.eof') }}
                     </div>
                 </caption>
             </table>
@@ -137,18 +137,8 @@
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faCircleDown, faCircleUp, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
-    import { initI18n } from '@/i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { globalI18n } from '@/i18n/i18n';
     import { capitalize } from '@/utils/string';
-
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages, true);
-    const t = i18n.global.t;
 
     const props = withDefaults(defineProps<{
         content: string;
@@ -162,6 +152,8 @@
     const emit = defineEmits<{
         (e: 'parse', data: any): void;
     }>();
+
+    const { t } = globalI18n();
 
     // FUNCTIONS
     const toggleWrapping = (row: number, col: number) => {

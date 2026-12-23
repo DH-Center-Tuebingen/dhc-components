@@ -7,28 +7,22 @@ import {
     setLocale,
 } from 'yup';
 
-import { initI18n } from '../../../i18n/i18n';
-import * as de from '../i18n/de.json';
-import * as en from '../i18n/en.json';
+import type { Composer } from 'vue-i18n';
 
-const i18n = initI18n({
-    de,
-    en,
-});
-const t = i18n.global.t;
-
-setLocale({
-    mixed: {
-        default: '${path} is invalid',
-        required: t('validation.field_is_required'),
-        notType: ({ type }) => {
-            return t(`validation.field_is_not_${type}`);
+export const setValidationLocale = (t: Composer['t']) => {
+    setLocale({
+        mixed: {
+            default: '${path} is invalid',
+            required: t('form.validation.field_is_required'),
+            notType: ({ type }) => {
+                return t(`form.validation.field_is_not_${type}`);
+            }
+        },
+        number: {
+            integer: t('form.validation.field_is_integer')
         }
-    },
-    number: {
-        integer: t('validation.field_is_integer')
-    }
-});
+    });
+};
 
 const url = () => string().url();
 

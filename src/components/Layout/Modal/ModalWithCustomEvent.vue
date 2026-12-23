@@ -23,7 +23,7 @@
     lang="ts"
 >
     import { ModalOptions } from '@/composables/modal';
-    import Modal from './Skeleton.vue';
+    import Modal from './Modal.vue';
 
     const props = defineProps<ModalOptions>();
 

@@ -17,10 +17,7 @@
 <script setup lang="ts">
     import { computed } from 'vue';
 
-    import { initI18n } from '../../../i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { globalI18n } from '@/i18n/i18n';
 
     import { SeparatorProps } from './definitions';
 
@@ -31,14 +28,9 @@
         defaultValue: undefined,
     });
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
-    const title = computed(() => props.defaultValue?.label ? props.defaultValue.label : t('default_title'));
+    const title = computed(() => props.defaultValue?.label ? props.defaultValue.label : t('form.separator.default_title'));
 </script>
 
 <style scoped>

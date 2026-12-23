@@ -122,7 +122,6 @@
     setup
 >
     import {
-        computed,
         ref
     } from 'vue';
 
@@ -132,11 +131,10 @@
         faUser,
     } from '@fortawesome/free-solid-svg-icons';
 
+    import { globalI18n } from '@/i18n/i18n';
+
     import Alert from '@/components/Notifications/Alert/Alert.vue';
     import XButton from '@/components/Button/XButton/XButton.vue';
-    import { useGlobalI18n } from '@/composables/global-i18n'
-
-    const { t } = useGlobalI18n();
 
     const props = withDefaults(defineProps<{
         action: Function,
@@ -148,6 +146,8 @@
     const emit = defineEmits([
         'success',
     ]);
+
+    const { t } = globalI18n();
 
     const username = ref('');
     const password = ref('');

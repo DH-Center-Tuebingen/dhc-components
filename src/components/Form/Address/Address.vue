@@ -11,7 +11,7 @@
                     id="search"
                     class="form-control"
                     type="text"
-                    :placeholder="t('type_to_search')"
+                    :placeholder="t('form.address.type_to_search')"
                     :disabled="props.disabled"
                     @input="handleChange('search', $event)"
                 />
@@ -69,7 +69,7 @@
                         <div
                             v-if="describeWithBadge(item.customData.metadata)"
                             class="small position-absolute top-0 end-0 m-1 text-primary"
-                            :title="t('info.coarse_address_result')"
+                            :title="t('form.address.info.coarse_address_result')"
                         >
                             <FontAwesomeIcon :icon="faCircleExclamation" />
                         </div>
@@ -80,7 +80,7 @@
         <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="flex-grow-1">
                 <label for="street">
-                    {{ t('street') }}
+                    {{ t('form.address.street') }}
                 </label>
                 <String
                     ref="streetRef"
@@ -94,7 +94,7 @@
             </div>
             <div>
                 <label for="housenumber">
-                    {{ t('housenumber') }}
+                    {{ t('form.address.housenumber') }}
                 </label>
                 <String
                     ref="housenumberRef"
@@ -110,7 +110,7 @@
         <div class="d-flex flex-column flex-sm-row gap-2">
             <div>
                 <label for="postalcode">
-                    {{ t('postalcode') }}
+                    {{ t('form.address.postalcode') }}
                 </label>
                 <String
                     ref="postalRef"
@@ -125,7 +125,7 @@
             </div>
             <div class="flex-grow-1">
                 <label for="city">
-                    {{ t('city') }}
+                    {{ t('form.address.city') }}
                 </label>
                 <String
                     ref="cityRef"
@@ -141,7 +141,7 @@
         <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="col">
                 <label for="suburb">
-                    {{ t('suburb') }}
+                    {{ t('form.address.suburb') }}
                 </label>
                 <String
                     ref="suburbRef"
@@ -155,7 +155,7 @@
             </div>
             <div class="col">
                 <label for="neighbourhood">
-                    {{ t('neighbourhood') }}
+                    {{ t('form.address.neighbourhood') }}
                 </label>
                 <String
                     ref="neighbourRef"
@@ -171,7 +171,7 @@
         <div class="d-flex flex-column flex-sm-row gap-2">
             <div class="flex-fill">
                 <label for="country">
-                    {{ t('country') }}
+                    {{ t('form.address.country') }}
                 </label>
                 <String
                     ref="countryRef"
@@ -185,7 +185,7 @@
             </div>
             <div class="flex-fill">
                 <label for="state">
-                    {{ t('state') }}
+                    {{ t('form.address.state') }}
                 </label>
                 <String
                     ref="stateRef"
@@ -199,7 +199,7 @@
             </div>
             <div class="flex-fill">
                 <label for="county">
-                    {{ t('county') }}
+                    {{ t('form.address.county') }}
                 </label>
                 <String
                     ref="countyRef"
@@ -224,8 +224,6 @@
         ref,
     } from 'vue';
 
-    import { initI18n } from '@/i18n/i18n';
-
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import {
         faSearch,
@@ -240,9 +238,6 @@
 
     import { NominatimObject } from '@/types/Geocoding';
 
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
-
     import String from '../String/String.vue';
     import List from '@/components/Layout/List/List.vue';
     import type {
@@ -252,6 +247,7 @@
     import { ChangeEvent } from '../Attribute/definitions';
     import { AddressProps, AddressValue, AddressValueKeys } from './definitions';
     import { toSearchString } from '@/utils/geocoding';
+    import { globalI18n } from '@/i18n/i18n';
 
     const props = withDefaults(defineProps<AddressProps>(), {
         name: 'Address',
@@ -268,13 +264,7 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    // @ts-ignore
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
     const isValid = ref<boolean>(false);
     const isDirty = ref<boolean>(false);

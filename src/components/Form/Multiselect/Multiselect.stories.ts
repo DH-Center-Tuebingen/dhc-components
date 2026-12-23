@@ -42,4 +42,4 @@ export const Multiple: Story = {
       defaultValue: [{id: 2, label: 'Birne'}, {id: 4, label: 'Kiwi'}],
       mode: 'multiple',
     },
-  };
+};

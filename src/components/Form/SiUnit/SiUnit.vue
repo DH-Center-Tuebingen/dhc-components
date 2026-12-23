@@ -37,7 +37,7 @@
                     <span
                         :class="{ 'text-light text-opacity-75': unit.label == validatedUnit?.label, 'text-body-secondary': unit.label != validatedUnit?.label }"
                     >
-                        {{ t(`${unitGrp}.units.${unit.label}`) }}
+                        {{ t(`form.siunit.${unitGrp}.units.${unit.label}`) }}
                     </span>
                 </a>
             </div>
@@ -58,16 +58,13 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
     import { object } from '../validation/rulesets';
 
     import unitGroups from './units';
 
-    import { siSymbolToStr } from '../../../utils/si';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { siSymbolToStr } from '@/utils/si';
 
     import NumberBase from '../NumberBase/NumberBase.vue';
 
@@ -86,12 +83,8 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
+
     const validationErrors = ref<string[]>([]);
     const numberMeta = ref<Record<'valid' | 'dirty' | 'value', boolean | any>>({
         valid: false,

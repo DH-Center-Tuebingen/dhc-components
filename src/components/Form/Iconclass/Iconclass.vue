@@ -42,7 +42,7 @@
             </div>
             <footer class="blockquote-footer mt-2">
                 <cite title="Iconclass">
-                    {{ t('information_from') }}
+                    {{ t('form.iconclass.information_from') }}
                     <a
                         :href="`http://iconclass.org/${validatedValue}.json`"
                         target="_blank"
@@ -69,7 +69,7 @@
             v-if="infoErrored"
             class="alert alert-danger my-2"
         >
-            {{ t('notation_doesnt_exist') }}
+            {{ t('form.iconclass.notation_doesnt_exist') }}
         </p>
         <div class="invalid-feedback">
             <div
@@ -87,14 +87,11 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
-    import { getIconClassInfo } from '../../../utils/fetch';
+    import { getIconClassInfo } from '@/utils/fetch';
 
     import { string } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faEye } from '@fortawesome/free-solid-svg-icons';
@@ -120,12 +117,7 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
     const infoText = ref<Partial<iconclassObject>>({});
     const requestState = ref<string>('not');
     const infoLanguage = ref<string>(props.metadata.language);

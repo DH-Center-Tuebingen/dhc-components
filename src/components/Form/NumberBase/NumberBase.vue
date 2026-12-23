@@ -20,14 +20,9 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
-
     import { integer, number } from '../validation/rulesets';
 
-    import { useNumberInputHotkeys } from '../../../composables/number-input-hotkeys';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { useNumberInputHotkeys } from '@/composables/number-input-hotkeys';
 
     import { BaseNumberProps } from './definitions';
 
@@ -42,12 +37,6 @@
 
     const emit = defineEmits(['change', 'error']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
     const inputRef = ref<HTMLObjectElement | null>(null);
 
     const setInitialValue = () => {

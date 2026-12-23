@@ -41,13 +41,13 @@
             disabled
         >
             <span v-if="isSelected">
-                {{ t('selected') }}
+                {{ t('form.boolean.selected') }}
             </span>
             <span v-else-if="isNotSelected">
-                {{ t('not_selected') }}
+                {{ t('form.boolean.not_selected') }}
             </span>
             <span v-else>
-                {{ t('unset') }}
+                {{ t('form.boolean.unset') }}
             </span>
         </button>
     </div>
@@ -56,10 +56,7 @@
 <script setup lang="ts">
     import { computed, onMounted, ref } from 'vue';
 
-    import { initI18n } from '../../../i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { globalI18n } from '@/i18n/i18n';
 
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faCheck, faQuestion, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -81,13 +78,8 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    //@ts-ignore
-    const t = i18n.global.t;
+    const { t } = globalI18n();
+
     const initialValue = ref<boolean | null>(null);
     const currentValue = ref<boolean | null>(null);
 

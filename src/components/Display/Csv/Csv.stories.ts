@@ -58,8 +58,8 @@ export const Slots: Story = {
         },
         template: `<Csv v-bind="args" >
 <template #toolbar-after>
-    <button @click="console.log('Custom button clicked')">Custom Button</button>
-</template>   
+    <button type="button" @click="console.log('Custom button clicked')">Custom Button</button>
+</template>
 `,
     }),
 };

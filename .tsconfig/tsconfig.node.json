@@ -8,6 +8,7 @@
     },
     "include": [
         "../.storybook/*",
+        "../src/i18n/i18n.ts",
         "../vite.config.ts",
         "../cypress.config.ts"
     ]

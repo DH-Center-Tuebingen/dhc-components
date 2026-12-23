@@ -26,8 +26,7 @@
     }
 
     const buttonClasses = computed(() => {
-
-        if (value.value) {
+        if(value.value) {
             return `btn-${props.color} active`;
         } else {
             return `btn-outline-${props.color}`;

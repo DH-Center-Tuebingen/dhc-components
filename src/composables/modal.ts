@@ -1,7 +1,6 @@
 import {
     Component,
-    createApp,
-    h,
+    markRaw,
     reactive,
 } from 'vue';
 
@@ -14,7 +13,7 @@ type ComponentProps<C> =
 
 // List of all possible modal option parameters
 // They are passed down to a modal instance as props and should be passed to
-// Modal base class (Skeleton.vue) using `v-bind="props"`
+// Modal base class (Modal.vue) using `v-bind="props"`
 export type ModalOptions = {
     show?: boolean;
     closeOnOutsideClick?: boolean;
@@ -29,45 +28,46 @@ type ModalEmits = {
 
 // This is a "collection" of all supported modal options
 // and a predefined set of events that might have a default action defined here
-type ModalArgs =
-  ModalOptions & ModalEmits;
+type ModalArgs = ModalOptions & ModalEmits;
+
+export const modalInstances = reactive<any[]>([]);
+
+let modalId = 0;
 
 export const useModal = <C extends Component,>(component: C, options: Partial<ComponentProps<C>>) => {
     const optionsAsArgs = (options || {}) as ModalArgs;
-    const state = reactive({
+    const {
+        onClose,
+        ...props
+    } = optionsAsArgs;
+    const modal = reactive({
+        id: modalId++,
+        component: markRaw(component),
+        props,
         show: optionsAsArgs?.show || false,
+        onClose: onClose,
     });
 
     const show = () => {
-        state.show = true;
+        modal.show = true;
     };
 
     const hide = (destroy: boolean = false) => {
-        state.show = false;
+        modal.show = false;
         if(destroy) {
-            app.unmount();
-            document.body.removeChild(container);
+            const index = modalInstances.indexOf(modal);
+
+            if(index != -1) {
+                modalInstances.splice(index, 1);
+            }
         }
     };
 
-    // set default close/hide action if none is defined
-    if(!optionsAsArgs?.onClose) {
-        optionsAsArgs.onClose = hide;
+    if(!modal.onClose) {
+        modal.onClose = hide;
     }
 
-    const container = document.createElement('div');
-    const app = createApp({
-        render() {
-            return h(component, {
-                ...options,
-                ...optionsAsArgs,
-                show: state.show,
-            });
-        },
-    });
-
-    app.mount(container);
-    document.body.appendChild(container);
+    modalInstances.push(modal);
 
     return {
         show,

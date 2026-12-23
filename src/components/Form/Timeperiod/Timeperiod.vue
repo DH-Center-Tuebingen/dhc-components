@@ -11,7 +11,7 @@
                 aria-expanded="false"
             >
                 <span v-if="startLabelValue">
-                    {{ t(startLabelValue) }}
+                    {{ t(`form.timeperiod.${startLabelValue}`) }}
                 </span>
             </button>
             <ul class="dropdown-menu">
@@ -22,7 +22,7 @@
                     href="#"
                     @click.prevent="setLabel('start', label)"
                 >
-                    {{ t(label) }}
+                    {{ t(`form.timeperiod.${label}`) }}
                 </a>
             </ul>
             <NumberBase
@@ -56,7 +56,7 @@
                 aria-expanded="false"
             >
                 <span v-if="endLabelValue">
-                    {{ t(endLabelValue) }}
+                    {{ t(`form.timeperiod.${endLabelValue}`) }}
                 </span>
             </button>
             <ul
@@ -70,7 +70,7 @@
                     href="#"
                     @click.prevent="setLabel('end', label)"
                 >
-                    {{ t(label) }}
+                    {{ t(`form.timeperiod.${label}`) }}
                 </a>
             </ul>
         </div>
@@ -104,15 +104,12 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
     import {
         object,
         string,
     } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import Multiselect from '../Multiselect/Multiselect.vue';
     import NumberBase from '../NumberBase/NumberBase.vue';
@@ -150,12 +147,7 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
     const validationErrors = ref<Record<inputFieldKeys, string[]>>({
         start: [],
         end: [],
@@ -278,13 +270,13 @@
     const additionalErrors = computed(() => {
         const errors = [];
         if(invalidLabels.value) {
-            errors.push(t('start_label_after_end'));
+            errors.push(t('form.timeperiod.start_label_after_end'));
         }
         if(invalidCombination.value) {
-            errors.push(t('start_after_end'));
+            errors.push(t('form.timeperiod.start_after_end'));
         }
         if(!fieldCombinationSet.value) {
-            errors.push(t('missing_combination'))
+            errors.push(t('form.timeperiod.missing_combination'))
         }
         return errors;
     });

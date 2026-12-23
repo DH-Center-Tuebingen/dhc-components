@@ -39,12 +39,7 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
-
     import { url } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
@@ -63,13 +58,6 @@
     });
 
     const emit = defineEmits(['change']);
-
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
 
     const setInitialValue = () => {
         return props.defaultValue || '';

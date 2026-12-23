@@ -24,7 +24,7 @@
                 class="fa-fw"
                 :icon="faRedo"
             />
-            {{ t('re_read') }}
+            {{ t('display.rsvp.re_read') }}
         </button>
     </div>
 </template>
@@ -43,19 +43,11 @@
         faRedo,
     } from '@fortawesome/free-solid-svg-icons';
 
-    import { initI18n } from '@/i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import { globalI18n } from '@/i18n/i18n';
 
     import { RSVPProps, WordParts } from './definitions';
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
     const props = withDefaults(defineProps<RSVPProps>(), {
         wordsPerMinute: 60,

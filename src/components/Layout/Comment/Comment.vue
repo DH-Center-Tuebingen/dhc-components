@@ -162,7 +162,7 @@
                             :comment="data"
                         >
                             <p class="text-body-tertiary fst-italic">
-                                {{ t('deleted_info') }}
+                                {{ t('layout.comment.deleted_info') }}
                             </p>
                         </slot>
                         <slot
@@ -193,7 +193,7 @@
                                         @click="handleReply()"
                                     >
                                         <FontAwesomeIcon :icon="faPaperPlane" />
-                                        {{ t('send') }}
+                                        {{ t('layout.comment.send') }}
                                     </button>
                                 </div>
                             </div>
@@ -252,7 +252,7 @@
             <div class="d-flex flex-row align-items-center gap-2 text-body-tertiary show-on-hover">
                 <a
                     v-if="allowedActions.reply"
-                    :title="t('reply')"
+                    :title="t('layout.comment.reply')"
                     href="#"
                     class="btn btn-sm p-0 bg-none badge text-reset"
                     @click.prevent="setReplyTo()"
@@ -306,16 +306,13 @@
         faTrashAlt,
     } from '@fortawesome/free-solid-svg-icons';
 
-    import { initI18n } from '@/i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
-    import Avatar from '../../Display/Avatar/Avatar.vue';
-    import FabButton from '../../Button/FabButton/FabButton.vue';
+    import Avatar from '@/components/Display/Avatar/Avatar.vue';
+    import FabButton from '@/components/Button/FabButton/FabButton.vue';
 
     import { ago, date2string } from '@/utils/date';
     import { getUserColor } from '@/utils/user';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { CommentProps } from './definitions';
 
@@ -335,12 +332,7 @@
         (e: 'toggle-replies', status: boolean): void;
     }>();
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages, true);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
     const contentRef = ref<HTMLDivElement | null>(null);
 

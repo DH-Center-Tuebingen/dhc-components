@@ -44,7 +44,7 @@
             </div>
             <div class="d-flex flex-row align-items-center gap-2 mt-2">
                 <span
-                    v-for="recordType in infoText.sourceTypes?.recordType.label[selectedLanguage]"
+                    v-for="recordType in infoText.sourceTypes?.recordType.typeLabel[selectedLanguage]"
                     class="badge text-bg-primary"
                     :key="`record-record-type-${recordType}`"
                     :title="infoText.sourceTypes?.recordType.type"
@@ -52,7 +52,7 @@
                     {{ recordType }}
                 </span>
                 <span
-                    v-for="sourceType in infoText.sourceTypes?.sourceType.label[selectedLanguage]"
+                    v-for="sourceType in infoText.sourceTypes?.sourceType.typeLabel[selectedLanguage]"
                     class="badge text-bg-info"
                     :key="`record-source-type-${sourceType}`"
                     :title="infoText.sourceTypes?.sourceType.type"
@@ -64,7 +64,7 @@
                     :key="`record-content-type-${contentType}`"
                 >
                     <span
-                        v-for="contentLabel in contentType.label[selectedLanguage]"
+                        v-for="contentLabel in contentType.typeLabel[selectedLanguage]"
                         class="badge text-bg-success"
                         :key="`record-content-type-label-${contentLabel}`"
                         :title="contentType.type"
@@ -75,7 +75,7 @@
             </div>
             <footer class="blockquote-footer mt-2">
                 <cite title="RISM Online">
-                    {{ t('information_from') }}
+                    {{ t('form.rism.information_from') }}
                     <a
                         :href="infoText.id"
                         target="_blank"
@@ -102,7 +102,7 @@
             v-if="infoErrored"
             class="alert alert-danger my-2"
         >
-            {{ t('notation_doesnt_exist') }}
+            {{ t('form.rism.notation_doesnt_exist') }}
         </p>
         <div class="invalid-feedback">
             <div
@@ -120,14 +120,11 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
-    import { getRismInfo } from '../../../utils/fetch';
+    import { getRismInfo } from '@/utils/fetch';
 
     import { string } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
     import { faEye } from '@fortawesome/free-solid-svg-icons';
@@ -153,12 +150,8 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
+
     const infoText = ref<Partial<rismObject>>({});
     const requestState = ref<string>('not');
     const infoLanguage = ref<string>(props.metadata.language);

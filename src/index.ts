@@ -47,7 +47,6 @@ export { default as IconInputSlider } from './components/Input/IconInputSlider/I
 export { default as IconPicker } from './components/Input/IconPicker/IconPicker.vue'
 export { default as RangeSlider } from './components/Input/RangeSlider/RangeSlider.vue'
 
-
 // Layout
 export { default as Accordion } from './components/Layout/Accordion/Accordion.vue';
 export { default as Comment } from './components/Layout/Comment/Comment.vue';
@@ -55,7 +54,8 @@ export { default as CommentSystem } from './components/Layout/Comment/CommentSys
 export { default as Container } from './components/Layout/Container/Container.vue';
 export { default as List } from './components/Layout/List/List.vue';
 export { default as Menu } from './components/Layout/Menu/Menu.vue';
-export { default as Modal } from './components/Layout/Modal/Skeleton.vue';
+export { default as Modal } from './components/Layout/Modal/Modal.vue';
+export { default as ModalContainer } from './components/Layout/Modal/Container.vue';
 export { default as Pagination } from './components/Layout/Pagination/Pagination.vue';
 export { default as ResizableColumns } from './components/Layout/ResizableColumns/ResizableColumns.vue';
 export { default as Sidebar } from './components/Layout/Sidebar/Sidebar.vue';

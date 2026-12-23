@@ -7,16 +7,16 @@ export type rismObject = {
     sourceTypes: {
         recordType: {
             type: string,
-            label: Record<string, Array<string>>,
+            typeLabel: Record<string, Array<string>>,
         },
         sourceType: {
             type: string,
-            label: Record<string, Array<string>>,
+            typeLabel: Record<string, Array<string>>,
         },
         contentTypes: [
             {
                 type: string,
-                label: Record<string, Array<string>>,
+                typeLabel: Record<string, Array<string>>,
             }
         ],
     },

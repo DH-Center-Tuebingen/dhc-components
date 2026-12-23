@@ -59,7 +59,6 @@
     const showPopup = defineModel<boolean>();
 
     const emojiSelected = (data: EmojiPickEvent) => {
-        console.log("selected emoji", data);
         emit('selected', {
             id: data.id,
             emoji: data.native,

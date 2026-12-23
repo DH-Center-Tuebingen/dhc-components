@@ -1,21 +1,12 @@
-import { createI18n, useI18n } from "vue-i18n";
+import { createI18n } from 'vue-i18n';
 
-import * as en from "@/i18n/en.json";
-import * as de from "@/i18n/de.json";
-
-window.useI18n = useI18n;
-
-const messages = {
-    en,
-    de,
-};
+import { messages } from '../src/i18n/i18n';
 
 const i18n = createI18n({
-    locale: "en",
-    fallbackLocale: "en",
-    messages,
     legacy: false,
+    locale: 'en',
+    fallbackLocale: 'en',
+    messages,
 });
 
 export default i18n;
-

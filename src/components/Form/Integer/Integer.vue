@@ -25,11 +25,6 @@
 <script setup lang="ts">
     import { ref } from 'vue';
 
-    import { initI18n } from '../../../i18n/i18n';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
-
     import NumberBase from '../NumberBase/NumberBase.vue';
 
     import { ChangeEvent } from '../Attribute/definitions';
@@ -45,12 +40,6 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
     const validationErrors = ref<string[]>([]);
     const inputRef = ref<typeof NumberBase | null>(null);
 

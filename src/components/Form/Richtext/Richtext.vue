@@ -33,7 +33,7 @@
             v-else
             class="text-secondary fst-italic fw-medium opacity-50 user-select-none"
         >
-            {{ t('no_content') }}
+            {{ t('form.richtext.no_content') }}
         </div>
         <div
             v-if="!editMode"
@@ -49,7 +49,7 @@
                 >
                     <FontAwesomeIcon :icon="faEdit" />
                     <span>
-                        {{ globalT('global.edit') }}
+                        {{ t('global.edit') }}
                     </span>
                 </button>
             </div>
@@ -74,18 +74,14 @@
     } from '@fortawesome/free-solid-svg-icons';
 
     import { Tool } from '@/components/Layout/Toolbar/definitions';
-    import MarkdownEditor from '../../Display/Markdown/Markdown.vue';
+    import MarkdownEditor from '@/components/Display/Markdown/Markdown.vue';
 
-    import { initI18n } from '../../../i18n/i18n';
-    import { useI18n } from 'vue-i18n'
+    import { globalI18n } from '@/i18n/i18n';
 
     import {
         mixed,
         string,
     } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { RichtextProps } from './definitions';
 
@@ -108,15 +104,7 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
-    const {
-        t: globalT,
-    } = useI18n();
+    const { t } = globalI18n();
 
     const classes = 'mt-0 bg-none h-100 form-control px-4 py-3';
 

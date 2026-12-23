@@ -16,7 +16,7 @@
                 {{ validatedValue.length }}
                 <span v-if="hasLimit">/ {{ maxLength }}</span>
             </span>
-            <span v-if="showWordcount">({{ t('words', {count: wordCount}) }})</span>
+            <span v-if="showWordcount">({{ t('form.stringfield.words', {count: wordCount}) }})</span>
         </div>
         <div class="invalid-feedback">
             <div
@@ -34,12 +34,9 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '@/i18n/i18n';
+    import { globalI18n } from '@/i18n/i18n';
 
     import { string } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import { StringfieldProps } from './definitions';
 
@@ -58,12 +55,7 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
+    const { t } = globalI18n();
 
     const wordCount = computed(() => {
         return (validatedValue.value.match(/\b\w+\b/g) || []).length;

@@ -74,12 +74,7 @@
 
     import { useField } from 'vee-validate';
 
-    import { initI18n } from '../../../i18n/i18n';
-
     import { object } from '../validation/rulesets';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
 
     import NumberBase from '../NumberBase/NumberBase.vue';
 
@@ -113,12 +108,6 @@
 
     const emit = defineEmits(['change']);
 
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
     const validationErrors = ref<Record<dimKeys, string[]>>({
         B: [],
         H: [],

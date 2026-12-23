@@ -14,15 +14,10 @@
 <script setup lang="ts">
     import { onMounted, ref } from 'vue';
 
-    import { initI18n } from '../../../i18n/i18n';
-
-    import Multiselect from '../../Multiselect/Multiselect.vue';
-
-    import * as de from './i18n/de.json';
-    import * as en from './i18n/en.json';
+    import Multiselect from '@/components/Multiselect/Multiselect.vue';
 
     import { MultiselectProps } from './definitions';
-    import { MultiSelectOptions } from '../../Multiselect/definitions';
+    import { MultiSelectOptions } from '@/components/Multiselect/definitions';
 
     onMounted(() => {
         setInitialValue();
@@ -38,13 +33,6 @@
     });
 
     const emit = defineEmits(['change']);
-
-    const messages = {
-        de,
-        en,
-    };
-    const i18n = initI18n(messages);
-    const t = i18n.global.t;
 
     const multiselectRef = ref<typeof Multiselect | null>(null);
 

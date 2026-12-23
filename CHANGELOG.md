@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Rework i18n handling
+
 ## 0.1.5
 
 + Added `endpoint` prop to address component

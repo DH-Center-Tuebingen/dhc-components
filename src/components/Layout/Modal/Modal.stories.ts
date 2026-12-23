@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 
-import Modal from './Modal.vue';
+import Modal from './ModalPlayground.vue';
 
 const meta: Meta<typeof Modal> = {
     component: Modal,
