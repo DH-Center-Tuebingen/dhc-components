@@ -100,5 +100,8 @@ export { default as Toast } from './components/Notifications/Toast/Toast.vue';
 export { default as useResizeObserver } from './composables/resize-observer';
 export { default as useModal } from './composables/modal';
 
+// i18n
+export { messages as i18nMessages } from './i18n/i18n';
+
 // import './assets/main.css';
 import './scss/main.scss';
