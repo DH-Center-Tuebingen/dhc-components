@@ -1,6 +1,6 @@
 {
     "name": "@dh-center-tuebingen/dhc-components",
-    "version": "0.2.0-dev.1",
+    "version": "0.2.0-dev.2",
     "type": "module",
     "files": [
         "dist/**/*",
@@ -103,7 +103,7 @@
     "peerDependencies": {
         "bootstrap": "^5.3.0",
         "vue": "^3.3.0",
-        "vue-i18n": "^9.13.1"
+        "vue-i18n": "^11.1.0"
     },
     "dependencies": {
         "@fontsource-variable/figtree": "^5.2.10",
